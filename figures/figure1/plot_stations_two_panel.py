@@ -29,8 +29,13 @@ STYLES = {
 
 def add_basemap(ax, scale, grid_step, labels=False):
     ax.set_facecolor("#e6f1f6")
-    ax.add_feature(cfeature.LAND.with_scale(scale), facecolor="#e8e5de")
-    ax.coastlines(resolution=scale, color="#677780", linewidth=0.55)
+    # Export the detailed coastline and land polygons as a single raster layer.
+    # Gridlines, station markers, callouts, and labels retain their vector form.
+    ax.add_feature(
+        cfeature.LAND.with_scale(scale), facecolor="#e8e5de", zorder=0.5,
+    )
+    ax.coastlines(resolution=scale, color="#677780", linewidth=0.55, zorder=1)
+    ax.set_rasterization_zorder(1.25)
     grid = ax.gridlines(
         xlocs=np.arange(-180, 181, grid_step),
         ylocs=np.arange(-80, 81, grid_step),
