@@ -287,6 +287,8 @@ event_data = pd.concat([event_data, focal_df], axis=1)
 #fig.basemap(map_scale="n0.45/0.15+w40k+f+u")
 with pygmt.config(FONT_ANNOT_PRIMARY="10p,Helvetica,black"):
     fig.basemap(map_scale="n0.25/0.15+w20k+u")
+fig.plot(data='../figure1/SAF_Men.gmt', pen='0.65p,firebrick')
+fig.plot(data='../figure1/cascedia.gmt', pen='0.65p,firebrick')
 plot_pygmt_fault_planes(fig, solution_path)
 
 fig.plot(x=back_projection.lon, y=back_projection.lat, style="d", size=0.4 * back_projection.beam_power, fill=back_projection.time, cmap='../figure1/back_projection.cpt', pen='0.5p')
