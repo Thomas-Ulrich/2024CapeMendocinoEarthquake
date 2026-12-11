@@ -63,7 +63,7 @@ ax.plot(
     linestyle = '--'
 )
 
-mr = np.loadtxt("../../data/STF_2faults_t.txt", skiprows=2)
+mr = np.loadtxt("../../results/ref_two_fault_inversion/STF_2faults_t.txt", skiprows=2)
 
 Mw = computeMw("ff", mr[:, 0], mr[:, 1])
 ax.plot(
