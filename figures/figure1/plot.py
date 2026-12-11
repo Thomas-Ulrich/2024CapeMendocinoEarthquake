@@ -6,7 +6,6 @@ import matplotlib.pyplot as plt
 background_cat = pd.read_csv('./background_cat.csv')
 cmt_small = pd.read_csv('./cmt_cat_small.csv')
 cmt_large = pd.read_csv('./cmt_cat_large.csv')
-cmt_large2 = pd.read_csv('./cmt_cat_large2.csv')
 cat = pd.read_csv('./cat.csv')
 cat['time'] = pd.to_datetime(cat['time'])
 cat = cat[cat.time > pd.to_datetime('2024-12-05T18:44:21')]
@@ -52,14 +51,29 @@ fig.plot(data='./cascedia.gmt', pen='2p,red', style='f1.5c/0.5c+r+t+p0.5p,red')
 from fault_plane_plotting import plot_pygmt_fault_planes
 plot_pygmt_fault_planes(fig, "../../results/ref_two_fault_inversion/Solution.param")
 fig.meca(spec=cmt_small.iloc[:, 3:], longitude=cmt_small.lon, latitude=cmt_small.lat, scale=0.25, pen='0.5p', convention='mt', depth=cmt_small.depth, cmap='cmt.cpt')
-fig.meca(spec=cmt_large.iloc[:, 3:], longitude=cmt_large.lon, latitude=cmt_large.lat, scale=0.5, pen='0.5p', convention='mt', depth=cmt_large.depth, cmap='cmt.cpt', event_name=cmt_large.name)
-# this event is used separately because the label is overprinted
+fig.meca(spec=cmt_large.iloc[:, 3:], longitude=cmt_large.lon, latitude=cmt_large.lat, scale=0.5, pen='0.5p', convention='mt', depth=cmt_large.depth, cmap='cmt.cpt')
 
+# Label coordinates are tuned for this map extent and projection.
+# first coordinate is the label position, second end point
+event_labels = {
+    "2005M7.2": (-126.39, 41.06, -126.42, 41.14),
+    "2005M6.6": (-126.78, 40.76, -126.76, 40.68),
+    "2016M6.6": (-126.71, 40.30, -126.53, 40.42),
+    "2014M6.9": (-125.24, 40.90, -125.24, 40.84),
+    "2010M6.5": (-124.59, 40.70, -124.73, 40.59),
+    "2022M6.4": (-123.96, 40.75, -124.18, 40.66),
+    "2021M6.2": (-124.50, 40.15, -124.46, 40.28),
+    "1992M7.2": (-124.25, 40.5, -124.229, 40.335),
+}
+for name, (lon, lat, lead_lon, lead_lat) in event_labels.items():
+    year, magnitude = name.split("M")
+    fig.plot(x=[lon, lead_lon], y=[lat, lead_lat], pen="0.45p,gray34")
+    fig.text(x=lon, y=lat, text=fr"{year}  M@-w@-{magnitude}", font="9p,Helvetica", fill="white@35", clearance="0.06c/0.04c")
 
-fig.meca(spec=cmt_large2.iloc[:, 3:], longitude=cmt_large2.lon, latitude=cmt_large2.lat, scale="0.5+o0/-1.0", pen='0.5p', convention='mt', depth=cmt_large2.depth, cmap='cmt.cpt', event_name=cmt_large2.name)
 
 aki_single = {"strike": 150, "dip": 47, "rake": 30, "magnitude": 7.2}
-fig.meca(spec=aki_single, longitude=-124.229, latitude=40.335, scale="0.5+o0/-0.03", pen='0.5p', convention='aki', depth=11, cmap='cmt.cpt', event_name='1992M7.2')
+fig.meca(spec=aki_single, longitude=-124.229, latitude=40.335, scale="0.5+o0/-0.03", pen='0.5p', convention='aki', depth=11, cmap='cmt.cpt')
+
 fig.text(x=-125.15, y=41.3, text='Cascadia Subduction Zone', font=f'{fs}p,red', angle=-75)
 fig.text(x=-124.18, y=39.95, text='SAF', font=f'{fs}p,red', angle=-75)
 fig.plot(x=-123.95, y=39.8, style="v0.5c+ea+r+h0.1+a35", direction=([105], [1.5]), pen="1p,red", fill="red")
@@ -85,8 +99,8 @@ event_data = pd.concat([event_data, focal_df], axis=1)
 
 # Plot the beachball using GCMT convention
 fig.meca(spec=event_data, scale="2c", offset=True)
-fig.text(x=-126.0, y=40.57, text='1994@[M_{\\textrm{w}}@[7.0', font=f'{fs}p', angle=0, offset='0/-0.5c')
-fig.text(x=-125.35, y=40.374, text='December 5, 2024 @[M_{\\textrm{w}}@[7.0', font=f'{fs}p', angle=0, offset='1.5c/-0.7c')
+fig.text(x=-126.0, y=40.57, text="1994 M@-w@-7.0", font=f'{fs}p', angle=0, offset='0/-0.5c', fill="white@35")
+fig.text(x=-125.35, y=40.374, text="December 5, 2024  M@-w@-7.0", font=f'{fs}p', angle=0, offset='1.5c/-0.7c', fill="white@35")
 
 fig.plot(x=-126.15, y=40.38, style="v0.5c+ea+r+h0.1+a35", direction=([0], [1.5]), pen="1p,red", fill="red")
 fig.plot(x=-125.83, y=40.45, style="v0.5c+ea+r+h0.1+a35", direction=([180], [1.5]), pen="1p,red", fill="red")
