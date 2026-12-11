@@ -3,6 +3,39 @@ import numpy as np
 import pygmt
 from fault_plane_plotting import plot_pygmt_fault_planes, plot_pygmt_fault_planes_background, plot_pygmt_fault_planes_trace
 
+
+import re
+from pathlib import Path
+
+columns = "lat lon depth slip rake strike dip t_rup t_ris t_fal mo".split()
+
+
+def read_solution_planes(path):
+    rows_by_segment = {}
+    reading_subfaults = False
+
+    with path.open() as source:
+        for raw_line in source:
+            line = raw_line.strip()
+            segment = re.match(r"^#\s*Fault_segment\s*=\s*(\d+)", line)
+
+            if segment:
+                rows = rows_by_segment[int(segment[1])] = []
+                reading_subfaults = False
+            elif line.startswith("#"):
+                fields = line[1:].lower().replace(".", "").split()
+                reading_subfaults = fields == columns
+            elif line and reading_subfaults:
+                rows.append([float(value) for value in line.split()])
+
+    planes = {}
+    for segment_id, rows in rows_by_segment.items():
+        plane = pd.DataFrame(rows, columns=columns)
+        plane.insert(0, "id", plane.index)
+        planes[segment_id] = plane
+    return planes
+
+
 class Cpt:
     def __init__(self, cpt):
         cpt = pd.read_csv(cpt, sep='\t', header=None)
@@ -41,14 +74,17 @@ gnss = pd.read_csv('./gnss_data.csv')
 static_inv_gnss_syn = pd.read_csv('./static_inv_gnss_syn.csv')
 fault_cords = pd.read_csv('./fault_cords.csv')
 
-p1 = pd.read_csv('./Solution_p1.csv')
-p2 = pd.read_csv('./Solution_p2.csv')
+repo_root = Path(__file__).resolve().parents[2]
+solution_path = repo_root / "results/ref_two_fault_inversion/Solution.param"
+
+planes = read_solution_planes(solution_path)
+p1, p2 = planes[1], planes[2]
 
 kinematic_inv = pd.read_csv('./kinematic_inv.csv')
 
 # Read the file
 kinematic_inv_gnss_syn = pd.read_csv(
-    "static_synthetics.txt",
+    repo_root / "results/ref_two_fault_inversion/static_synthetics.txt",
     skiprows=1,
     sep=r"\s+",
     header=None,
