@@ -9,6 +9,7 @@ if [ $output_prefix == "static" ]; then
   view=normal-flip
   rel=0.5
   time="4;7;10;14;19"
+  time="2;4;6;8;10"
   ofiles="output/SR_0.png output/SR_1.png output/SR_2.png output/SR_3.png output/SR_4.png"
 else
   view=normal
