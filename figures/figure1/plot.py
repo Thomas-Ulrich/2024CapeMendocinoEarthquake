@@ -121,8 +121,7 @@ fig.plot(x=lon, y=lat, pen="0p,blue", fill="blue@60", close=True)
 # adding a x where the 1D velocity model is evaluated
 #fig.plot(x=-124.75, y=40.5, style='x0.5c', fill='yellow', pen='1.0p,black')
 
-fig.basemap(map_scale="n0.8/0.95+w100k+f+u")
-#fig.basemap(map_scale="n0.8/0.95+o0/-0.5c+w100k+f+u")
+fig.basemap(map_scale="n0.8/0.95+o0/-0.5c+w100k+f+u")
 
 #Add the color bar for depth
 with pygmt.config(FONT_LABEL='16p,Helvetica,black', FONT_ANNOT_PRIMARY='16p,Helvetica,black'):
