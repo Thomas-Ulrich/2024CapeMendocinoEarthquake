@@ -106,7 +106,7 @@ cpt = Cpt('./slip.cpt')
 
 
 stf = pd.read_csv(
-    "../../data/STF_2faults_t.txt",
+    repo_root / "results/ref_two_fault_inversion/STF_2faults_t.txt",
     skiprows=2,
     sep=r"\s+",
     names=["time", "Moment_Rate"],
@@ -339,9 +339,12 @@ p2_height = p2_ymax / km_per_cm    # 12/4.49 ~ 2.67c
 gap = 0.8
 #gap = -4.0
 # panel b1
-main_x = mainshock.along_stk_disloc[0]+5
+main_x = mainshock.along_stk_disloc[0]
+# Preserve the existing registration of the kinematic slip grid.
+kinematic_grid_origin = main_x + 5
+along_strike_limits = [-25, 70]
 
-fig.basemap(projection=f'X{total_width}c/{p1_height:.2f}c', region=[-25, 70, -p1_ymax, 0],
+fig.basemap(projection=f'X{total_width}c/{p1_height:.2f}c', region=[*along_strike_limits, -p1_ymax, 0],
             frame=['WbNr', 'xa10f5', 'ya5+lAlong dip [km]'])
 
 print(mainshock)
@@ -350,12 +353,12 @@ for i, row in p1.iterrows():
     dip_idx = i // 28
     r, l = stk_idx * 3.0, (stk_idx + 1) * 3.0
     t, b = dip_idx * 3.0, (dip_idx + 1) * 3.0
-    r,l = [v-main_x for v in [r,l]]
+    r, l = [v - kinematic_grid_origin for v in [r, l]]
     fig.plot(x=[r, l, l, r], y=-np.array([t, t, b, b]), pen='0.5p,gray', close=True, fill=cpt(row.slip*1e-2))
 
 cc = 100
 fig.plot(x = 0.0, y=-mainshock.depth, style='a0.5c', fill='yellow', pen='0.5p,black')
-fig.plot(x = repeating_cat.along_stk_disloc-main_x+5, y=-repeating_cat.depth, style='c0.1c', fill='red')
+fig.plot(x = repeating_cat.along_stk_disloc-main_x, y=-repeating_cat.depth, style='c0.1c', fill='red')
 if plot_seismicity:
     fig.plot(x = background.along_stk_disloc-main_x, y=-background.depth, style='c0.05c', fill=f'{cc}/{cc}/{cc}')
 fig.plot(x = cat_on_fault.along_stk_disloc-main_x, y=-cat_on_fault.depth, style='c0.1c', fill='cyan')
@@ -405,8 +408,7 @@ with pygmt.config(FONT_LABEL='8p,Helvetica,49/91/167', FONT_ANNOT_PRIMARY='8p,He
 #fig.shift_origin(yshift='7.5c')
 fig.shift_origin(yshift='0.2c', xshift='-13.0c')
 #fig.basemap(projection='X18.7c/5.6c', region=[0, 88.8, -20., 0], frame=['WbNr', 'xa10f5', 'ya5+lalong dip [km]'])
-main_x = mainshock.along_stk_disloc[0]
-fig.basemap(projection='X10.0c/3.0c', region=[-25, 70, -20., 0], frame=['WbNr', 'xa10f5', 'ya5+lAlong dip [km]'])
+fig.basemap(projection=f'X{total_width}c/3.0c', region=[*along_strike_limits, -20., 0], frame=['WbNr', 'xa10f5', 'ya5+lAlong dip [km]'])
 
 for i, row in static_inv.iterrows():
     fig.plot(x=[v - main_x for v in [row.r, row.l, row.l, row.r]], y=-np.array([row.t, row.t, row.b, row.b]), pen='0.5p,gray', close=True, fill=cpt(row.slip))
