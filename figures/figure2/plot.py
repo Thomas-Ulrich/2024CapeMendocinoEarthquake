@@ -146,7 +146,7 @@ fig.coast(
 )
 fig.plot(
     data='./faults.gmt',
-    pen="1p,black",
+    pen="0.7p,black",
 )
 
 plot_pygmt_fault_planes_background(fig, solution_path)
@@ -185,7 +185,7 @@ fig.velo(
     spec=spec,
     pen="2p,red",
     line=True,
-    vector="0.6c+e+gred",
+    vector="0.4c+e+gred",
 )
 fig.velo(
     data=static_inv_gnss_syn[['lon', 'lat', 'E', 'N']],
@@ -226,7 +226,7 @@ fig.velo(
     spec=spec,
     pen="2p,red",
     line=True,
-    vector="0.6c+e+gred",
+    vector="0.4c+e+gred",
 )
 fig.text(x=-125.25, y=40.1, text='3 cm', font="10p,Helvetica", justify="CM", offset="0.9c/0.48c")
 fig.text(x=-125.25, y=40.07, text='Static inversion', font="10p,Helvetica", justify="ML", offset=gnss_label_offset)
@@ -237,7 +237,8 @@ fig.text(x=-125.25, y=40.1, text='Observed GNSS', font="10p,Helvetica", justify=
 
 
 #fig.basemap(map_scale="n0.07/0.81+w10k+f+u")
-fig.basemap(map_scale="n0.50/0.05+w40k+f+u")
+with pygmt.config(FONT_ANNOT_PRIMARY="10p,Helvetica,black"):
+    fig.basemap(map_scale="n0.55/0.05+w40k+f+u")
 fig.text(position='TL', no_clip=True, text='(e)', font='12p,Helvetica-Bold,black', offset='-0.8c/0.7c')
 #fig.shift_origin(yshift='7.6c')
 fig.shift_origin(yshift='8.6c')
@@ -262,17 +263,6 @@ fig.plot(
     #label='Lomax catalog'
 )
 
-#fig.plot(data='../figure1/output.gmt', pen='1p,black', close=True)
-fig.plot(data='./faults.gmt', pen='0.5p,black')
-fig.plot(data='../figure1/SAF_Men.gmt', pen='2p,red')
-fig.plot(data='../figure1/cascedia.gmt', pen='2p,red')
-
-fig.text(x=-125.15, y=41.3, text='Cascadia Subduction Zone', font='10p,Helvetica,red', angle=-75)
-fig.text(x=-124.18, y=39.95, text='SAF', font='10p,Helvetica,red', angle=-75)
-fig.plot(x=-123.95, y=39.8, style="v0.5c+ea+r+h0.1+a35", direction=([105], [1.5]), pen="1p,red", fill="red")
-fig.plot(x=-124.15, y=40.05, style="v0.5c+ea+r+h0.1+a35", direction=([285], [1.5]), pen="1p,red", fill="red")
-fig.text(x=-125.9, y=40.33, text='Mendocino Fault Zone', font='10p,Helvetica,red', angle=0)
-
 focal_mechanism = [
     [280, 84, -179, 189, 89, -6, 4.028, 19]  # Single event
 ]
@@ -295,11 +285,10 @@ event_data = pd.concat([event_data, focal_df], axis=1)
 #fig.meca(spec=event_data, scale="1.5c", offset=True)
 #fig.text(x=-125.0, y=40.345, text='December 5, 2024 @[M_{\\textrm{w}}@[7.0', font='8p', angle=0, offset='0/-0.5c')
 #fig.basemap(map_scale="n0.45/0.15+w40k+f+u")
-fig.basemap(map_scale="n0.25/0.15+w20k+u")
-
-fig.plot(x=-126.15, y=40.38, style="v0.5c+ea+r+h0.1+a35", direction=([0], [1.5]), pen="1p,red", fill="red")
-fig.plot(x=-125.83, y=40.45, style="v0.5c+ea+r+h0.1+a35", direction=([180], [1.5]), pen="1p,red", fill="red")
+with pygmt.config(FONT_ANNOT_PRIMARY="10p,Helvetica,black"):
+    fig.basemap(map_scale="n0.25/0.15+w20k+u")
 plot_pygmt_fault_planes(fig, solution_path)
+
 fig.plot(x=back_projection.lon, y=back_projection.lat, style="d", size=0.4 * back_projection.beam_power, fill=back_projection.time, cmap='../figure1/back_projection.cpt', pen='0.5p')
 
 
@@ -312,9 +301,11 @@ with pygmt.config(
     fig.colorbar(
         cmap= "../figure1/back_projection.cpt",  # Use the same colormap as in the mec plot
         #position="JBR+w3c/0.3c+o0.1c/-3.5c",  # Position of the color bar
-        position="jBR+w2.65c/0.2c+h+o0.22c/0.77c",  # Position of the color bar
-        frame='af+lTime (s)' # Label the color bar
+        position="jTR+w2.65c/0.2c+h+o0.22c/0.24c",  # Position of the color bar
+        frame='af',
     )
+fig.text(position="TR", text="Time (s)", font="10p,Helvetica",
+         offset="-1.30c/-1.06c", justify="CM")
 fig.text(position="TL", text="Back projection", font="10p,Helvetica-Bold",
          offset="0.15c/-0.12c", justify="TL", fill="white@14", clearance="0.07c")
 fig.shift_origin(yshift='-8.6c')
@@ -369,6 +360,9 @@ if plot_seismicity:
     fig.plot(x = background.along_stk_disloc-main_x, y=-background.depth, style='c0.05c', fill=f'{cc}/{cc}/{cc}')
 fig.plot(x = cat_on_fault.along_stk_disloc-main_x, y=-cat_on_fault.depth, style='c0.1c', fill='cyan')
 
+fig.text(position="BL", text="Main transform fault", font="10p,Helvetica-Bold",
+         justify="BL", offset="0.15c/0.12c", fill="white@14", clearance="0.07c")
+
 # panel b2
 fig.shift_origin(yshift=f'-{p2_height + gap:.2f}c')
 fig.basemap(projection=f'X{p2_width:.2f}c/{p2_height:.2f}c', region=[0, p2_xmax, -p2_ymax, 0],
@@ -379,6 +373,9 @@ for i, row in p2.iterrows():
     r, l = stk_idx * 3.0, (stk_idx + 1) * 3.0
     t, b = dip_idx * 3.0, (dip_idx + 1) * 3.0
     fig.plot(x=[r, l, l, r], y=-np.array([t, t, b, b]), pen='0.5p,gray', close=True, fill=cpt(row.slip*1e-2))
+
+fig.text(position="BL", text="Splay fault", font="10p,Helvetica-Bold",
+         justify="BL", offset="0.15c/0.12c", fill="white@14", clearance="0.07c")
 
 fig.shift_origin(yshift=f'{p2_height + gap:.2f}c')
 
@@ -391,17 +388,18 @@ with pygmt.config(
 
 ### panel b inset ###
 fig.shift_origin(yshift='4.0c', xshift='13.0c')
-fig.text(position='TL', no_clip=True, text='(c)', font='12p,Helvetica-Bold,black', offset='-0.8c/2.5c')
+fig.text(position='TL', no_clip=True, text='(c)', font='12p,Helvetica-Bold,black', offset='-0.8c/2.9c')
 ta,tb = -10, 40
+timing_projection = "X6.5c/3.6c"
 with pygmt.config(FONT_LABEL='8p,Helvetica,black', FONT_ANNOT_PRIMARY='8p,Helvetica,black'):
-    fig.basemap(projection='X6.5c/3.2c', region=[ta, tb, 0.001, 6], frame=['tblr+gwhite'])
+    fig.basemap(projection=timing_projection, region=[ta, tb, 0.001, 6], frame=['tblr+gwhite'])
 fig.plot(x=stf.time, y=stf.Moment_Rate / 1e18, pen='0.3p,black', close=True, fill='gray')
 ymax = np.amax(stf.Moment_Rate / 1e18)
 fig.plot(x=back_projection.time, y=ymax * back_projection.beam_power, pen='0.85p,49/91/167', close=False)
 with pygmt.config(FONT_LABEL='8p,Helvetica,black', FONT_ANNOT_PRIMARY='8p,Helvetica,black', MAP_FRAME_TYPE='inside'):
-    fig.basemap(projection='X6.5c/3.2c', region=[ta, tb, 0.001, 6], frame=['lNbE', 'xa10f5+lTime (s)', 'ya1+lMoment rate (10@+18@+ N m/s)'])
+    fig.basemap(projection=timing_projection, region=[ta, tb, 0.001, 6], frame=['lNbE', 'xa10f5+lTime (s)', 'ya1+lMoment rate (10@+18@+ N m/s)'])
 with pygmt.config(FONT_LABEL='8p,Helvetica,49/91/167', FONT_ANNOT_PRIMARY='8p,Helvetica,49/91/167', MAP_FRAME_TYPE='inside'):
-    fig.basemap(projection='X6.5c/3.2c', region=[ta, tb, 0.001, 6/ymax], frame=['lW', 'ya0.5+lBeam power'])
+    fig.basemap(projection=timing_projection, region=[ta, tb, 0.001, 6/ymax], frame=['lW', 'ya0.5+lBeam power'])
 
 ### panel a #####
 #fig.shift_origin(yshift='7.5c')
