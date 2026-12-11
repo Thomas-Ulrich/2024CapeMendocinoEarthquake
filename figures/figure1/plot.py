@@ -115,14 +115,14 @@ lat = nodes[:,1]
 lon = np.append(lon, lon[0])
 lat = np.append(lat, lat[0])
 
-#fig.plot(x=lon, y=lat, pen="0p,blue", fill="blue@60", close=True)
-fig.plot(x=lon, y=lat, fill="blue@60", close=True)
+fig.plot(x=lon, y=lat, pen="0p,blue", fill="blue@60", close=True)
 
 
 # adding a x where the 1D velocity model is evaluated
 #fig.plot(x=-124.75, y=40.5, style='x0.5c', fill='yellow', pen='1.0p,black')
 
 fig.basemap(map_scale="n0.8/0.95+w100k+f+u")
+#fig.basemap(map_scale="n0.8/0.95+o0/-0.5c+w100k+f+u")
 
 #Add the color bar for depth
 with pygmt.config(FONT_LABEL='16p,Helvetica,black', FONT_ANNOT_PRIMARY='16p,Helvetica,black'):
@@ -131,6 +131,13 @@ with pygmt.config(FONT_LABEL='16p,Helvetica,black', FONT_ANNOT_PRIMARY='16p,Helv
         position="JBC+w6c/0.3c+o-6c/-1.8c+h",  # Position of the color bar
         frame='a10f+lDepth (km)'  # Label the color bar
     )
+
+
+# Add legend for the main left panel
+fig.legend(position="JTR+jTR+o0.0c/0.0c", box="+gwhite+p0.5p")
+
+
+
 ##############################################################################################################################################################################################################################################################################
 ##############################################################################################################################################################################################################################################################################
 ##############################################################################################################################################################################################################################################################################
@@ -197,7 +204,19 @@ fig.legend(position='n1/1+jTR', box='+gwhite+p1p')
 
 
 fig.shift_origin(xshift='0.1c', yshift='0.1c')
-fig.coast(region='g', projection='A280/30/2i', frame=['xg20', 'yg20'], land='darkgray', water='lightblue', area_thresh=10000, shorelines="1/0.1p,black")
+
+hypo_lon = event_data["longitude"].iat[0]
+hypo_lat = event_data["latitude"].iat[0]
+fig.coast(
+    region="g",
+    projection=f"A{hypo_lon}/{hypo_lat}/2i",
+    frame=["xg20", "yg20"],
+    land="darkgray",
+    water="lightblue",
+    area_thresh=10000,
+    shorelines="1/0.1p,black",
+)
+
 t_stations = kinematic_inv_stations[kinematic_inv_stations.type.isin(['surf'])]
 fig.plot(x=t_stations.lon, y=t_stations.lat, style='t0.3c', fill='black')
 t_stations = kinematic_inv_stations[kinematic_inv_stations.type.isin(['body'])]
