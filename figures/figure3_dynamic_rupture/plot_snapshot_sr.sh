@@ -1,3 +1,6 @@
+#!/usr/bin/env bash
+set -eo pipefail
+
 file=$1-fault.xdmf
 output_prefix=$2
 zoom=2.0
