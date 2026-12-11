@@ -9,6 +9,9 @@ from pathlib import Path
 
 columns = "lat lon depth slip rake strike dip t_rup t_ris t_fal mo".split()
 
+pygmt.config(
+    MAP_FRAME_PEN="0.65p",
+)
 
 def read_solution_planes(path):
     rows_by_segment = {}
@@ -220,14 +223,14 @@ fig.velo(
 )
 fig.text(x=-125.25, y=40.1, text='3 cm', font="10p", offset='0.8c/0.5c')
 fig.text(x=-125.25, y=40.07, text='Static inversion', font="10p", offset='3.5c/0.0c')
-fig.text(x=-125.25, y=40.1, text='Data', font="10p", offset='3.5c/0.0c')
+fig.text(x=-125.25, y=40.1, text='Observed GNSS', font="10p", offset='3.5c/0.0c')
 
 #fig.plot(x=span_2024["lon"], y=span_2024["lat"], pen = "10p,black@50%")
 
 
 
 #fig.basemap(map_scale="n0.07/0.81+w10k+f+u")
-fig.basemap(map_scale="n0.45/0.05+w40k+f+u")
+fig.basemap(map_scale="n0.50/0.05+w40k+f+u")
 fig.text(position='TL', no_clip=True, text='(e)', font='12p,Helvetica,black', offset='-0.8c/0.7c')
 #fig.shift_origin(yshift='7.6c')
 fig.shift_origin(yshift='8.6c')
@@ -284,7 +287,8 @@ event_data = pd.concat([event_data, focal_df], axis=1)
 # Plot the beachball using GCMT convention
 #fig.meca(spec=event_data, scale="1.5c", offset=True)
 #fig.text(x=-125.0, y=40.345, text='December 5, 2024 @[M_{\\textrm{w}}@[7.0', font='8p', angle=0, offset='0/-0.5c')
-fig.basemap(map_scale="n0.45/0.15+w40k+f+u")
+#fig.basemap(map_scale="n0.45/0.15+w40k+f+u")
+fig.basemap(map_scale="n0.25/0.15+w20k+u")
 
 fig.plot(x=-126.15, y=40.38, style="v0.5c+ea+r+h0.1+a35", direction=([0], [1.5]), pen="1p,red", fill="red")
 fig.plot(x=-125.83, y=40.45, style="v0.5c+ea+r+h0.1+a35", direction=([180], [1.5]), pen="1p,red", fill="red")
@@ -293,14 +297,17 @@ fig.plot(x=back_projection.lon, y=back_projection.lat, style="d", size=0.4 * bac
 
 
 # Add the color bar for depth
-with pygmt.config(FONT_LABEL='24p,Helvetica,black', FONT_ANNOT_PRIMARY='24p,Helvetica,black'):
+with pygmt.config(FONT_LABEL='16p,Helvetica,black', FONT_ANNOT_PRIMARY='16p,Helvetica,black'):
     fig.colorbar(
-        cmap='../figure1/back_projection.cpt',  # Use the same colormap as in the mec plot
+        cmap= "../figure1/back_projection.cpt",  # Use the same colormap as in the mec plot
         #position="JBR+w3c/0.3c+o0.1c/-3.5c",  # Position of the color bar
-        position="JBR+w3c/0.3c+o0.1c/-3.0c",  # Position of the color bar
+        position="jBR+w2.65c/0.2c+h+o0.15c/0.63c",  # Position of the color bar
         frame='af+lTime (s)' # Label the color bar
     )
+fig.text(position="TL", text="Back projection", font="9p,Helvetica-Bold",
+         offset="0.15c/-0.12c", justify="TL", fill="white@14", clearance="0.07c")
 fig.shift_origin(yshift='-8.6c')
+
 
 ### panel b #####
 fig.shift_origin(yshift='15.0c')
@@ -312,8 +319,8 @@ fig.image(imagefile="output/normal.png", position="x12/-3.0+w8.0c")
 fig.image(imagefile="output/normal-flip.png", position="x12/0.2+w8.0c")
 #fig.text(x=12, y=2.2, text="view from North", font="10p,Helvetica-Bold,black", justify="CM", no_clip=True)
 fig.text(position='TL', no_clip=True, text='(d)', font='12p,Helvetica,black', offset='12.2c/0.75c')
-fig.text(position='TL', no_clip=True, text='view from south', font='12p,Helvetica,black', offset='14.0c/-2.25c')
-fig.text(position='TL', no_clip=True, text='view from north', font='12p,Helvetica,black', offset='14.0c/-5.50c')
+fig.text(position='TL', no_clip=True, text='View from south', font='12p,Helvetica,black', offset='14.0c/-2.25c')
+fig.text(position='TL', no_clip=True, text='View from north', font='12p,Helvetica,black', offset='14.0c/-5.50c')
 
 
 total_width = 10
@@ -376,12 +383,11 @@ with pygmt.config(FONT_LABEL='8p,Helvetica-Bold,black', FONT_ANNOT_PRIMARY='8p,H
     fig.basemap(projection='X6.5c/3.2c', region=[ta, tb, 0.001, 6], frame=['tblr+gwhite'])
 fig.plot(x=stf.time, y=stf.Moment_Rate / 1e18, pen='0.3p,black', close=True, fill='gray')
 ymax = np.amax(stf.Moment_Rate / 1e18)
-fig.plot(x=back_projection.time, y=ymax * back_projection.beam_power, pen='0.3p,blue', close=False)
+fig.plot(x=back_projection.time, y=ymax * back_projection.beam_power, pen='0.85p,49/91/167', close=False)
 with pygmt.config(FONT_LABEL='6p,Helvetica-Bold,black', FONT_ANNOT_PRIMARY='6p,Helvetica-Bold,black', MAP_FRAME_TYPE='inside'):
-    fig.basemap(projection='X6.5c/3.2c', region=[ta, tb, 0.001, 6], frame=['lNbE', 'xa10f5+lTime [s]', 'ya1+lMoment Rate [Nm @[10^{18}@[]'])
-with pygmt.config(FONT_LABEL='6p,Helvetica-Bold,blue', FONT_ANNOT_PRIMARY='6p,Helvetica-Bold,blue', MAP_FRAME_TYPE='inside'):
-    fig.basemap(projection='X6.5c/3.2c', region=[ta, tb, 0.001, 6/ymax], frame=['lW', 'ya0.5+lBeam Power'])
-
+    fig.basemap(projection='X6.5c/3.2c', region=[ta, tb, 0.001, 6], frame=['lNbE', 'xa10f5+lTime (s)', 'ya1+lMoment rate (10@+18@+ N m/s)'])
+with pygmt.config(FONT_LABEL='6p,Helvetica-Bold,49/91/167', FONT_ANNOT_PRIMARY='6p,Helvetica-Bold,49/91/167', MAP_FRAME_TYPE='inside'):
+    fig.basemap(projection='X6.5c/3.2c', region=[ta, tb, 0.001, 6/ymax], frame=['lW', 'ya0.5+lBeam power'])
 
 ### panel a #####
 #fig.shift_origin(yshift='7.5c')
@@ -394,17 +400,19 @@ for i, row in static_inv.iterrows():
     fig.plot(x=[v - main_x for v in [row.r, row.l, row.l, row.r]], y=-np.array([row.t, row.t, row.b, row.b]), pen='0.5p,gray', close=True, fill=cpt(row.slip))
 cc = 100
 
-fig.plot(x = mainshock.along_stk_disloc-main_x, y=-mainshock.depth, style='a0.5c', fill='yellow', pen='0.5p,black')
-fig.plot(x = repeating_cat.along_stk_disloc-main_x, y=-repeating_cat.depth, style='c0.1c', fill='red', label='repeaters')
+fig.plot(x = mainshock.along_stk_disloc-main_x, y=-mainshock.depth, style='a0.5c', fill='yellow', pen='0.5p,black', label='Hypocenter')
+fig.plot(x = repeating_cat.along_stk_disloc-main_x, y=-repeating_cat.depth, style='c0.1c', fill='red', label='Repeaters')
 if plot_seismicity:
-    fig.plot(x = background.along_stk_disloc-main_x, y=-background.depth, style='c0.05c', fill=f'{cc}/{cc}/{cc}', label='background')
+    fig.plot(x = background.along_stk_disloc-main_x, y=-background.depth, style='c0.05c', fill=f'{cc}/{cc}/{cc}', label='Background')
+
+
 #else:
 #    fig.plot(x = 999, y=999, style='c0.05c', fill=f'{cc}/{cc}/{cc}', label='background')
 
 fig.plot(x = cat_on_fault.along_stk_disloc-main_x, y=-cat_on_fault.depth, style='c0.1c', fill='cyan', label='aftershocks')
 
 fig.text(position='TL', no_clip=True, text='(a)', font='12p,Helvetica,black', offset='-0.8c/0.7c')
-fig.legend(position='n1.02/0.01', box='+ggray')
+fig.legend(position='n1.02/0.01', box="+gwhite+p0.35p,gray60")
 
 fn = './fig2.pdf'
 fig.savefig(fn, crop="0.2c")
