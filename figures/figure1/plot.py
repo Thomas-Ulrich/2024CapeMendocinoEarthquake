@@ -50,7 +50,7 @@ fig.plot(data='./SAF_Men.gmt', pen='2p,red')
 fig.plot(data='./cascedia.gmt', pen='2p,red', style='f1.5c/0.5c+r+t+p0.5p,red')
 
 from fault_plane_plotting import plot_pygmt_fault_planes
-plot_pygmt_fault_planes(fig, "Solution.param")
+plot_pygmt_fault_planes(fig, "../../results/ref_two_fault_inversion/Solution.param")
 fig.meca(spec=cmt_small.iloc[:, 3:], longitude=cmt_small.lon, latitude=cmt_small.lat, scale=0.25, pen='0.5p', convention='mt', depth=cmt_small.depth, cmap='cmt.cpt')
 fig.meca(spec=cmt_large.iloc[:, 3:], longitude=cmt_large.lon, latitude=cmt_large.lat, scale=0.5, pen='0.5p', convention='mt', depth=cmt_large.depth, cmap='cmt.cpt', event_name=cmt_large.name)
 # this event is used separately because the label is overprinted
