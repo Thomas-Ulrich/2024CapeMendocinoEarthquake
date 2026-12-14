@@ -1,0 +1,47 @@
+!Any
+    components:
+     - !GroupFilter
+        groups: 3
+        components: !AffineMap
+          matrix:
+            ua: [0.9964207242412068, -0.08346860548416528, 0.013369076301583113]
+            ub: [-0.006004265470393372, 0.08786954185053225, 0.9961138953007024]
+          translation:
+            ua: 25910.741340938916
+            ub: 26300.212208837274
+          components: !Any
+            - !ASAGI
+                file: ASAGI_files/fault3_TsTdTn.nc
+                parameters: [Ts0, Td0, Pn0]
+                var: data
+                interpolation: linear
+            - !ConstantMap
+              map:
+                Ts0: 0.0
+                Td0: 0.0
+                Pn0: 0.0
+     - !GroupFilter
+        groups: 65
+        components: !AffineMap
+          matrix:
+            ua: [0.9851385436906217, -0.1717420614630138, 0.002591150237872467]
+            ub: [-0.061092089077955, -0.3362544993308393, 0.9397875655337528]
+          translation:
+            ua: 20012.937830109553
+            ub: 11374.737098676887
+          components: !Any
+            - !ASAGI
+                file: ASAGI_files/fault65_TsTdTn.nc
+                parameters: [Ts0, Td0, Pn0]
+                var: data
+                interpolation: linear
+            - !ConstantMap
+              map:
+                Ts0: 0.0
+                Td0: 0.0
+                Pn0: 0.0
+     - !ConstantMap
+      map:
+        Ts0: 0.0
+        Td0: 0.0
+        Pn0: 0.0

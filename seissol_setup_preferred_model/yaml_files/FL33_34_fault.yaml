@@ -1,0 +1,89 @@
+!Switch
+[strike_slip, dip_slip, rupture_onset, tau_S, tau_R, rupture_rise_time, rake_interp_low_slip]: !EvalModel
+    parameters: [strike_slip, dip_slip, rupture_onset, effective_rise_time, acc_time, rake_interp_low_slip, average_rake]
+    model: !Any
+     components:
+      - !GroupFilter
+        groups: 3
+        components: !Switch
+            [average_rake]: !ConstantMap
+              map:
+                average_rake: 2.823575702608873
+            [strike_slip, dip_slip, rupture_onset, effective_rise_time, acc_time, rake_interp_low_slip]: !AffineMap
+              matrix:
+                ua: [0.9964119421376042, -0.08463593542678924, 0.0]
+                ub: [-0.007891898484181604, -0.08668849958610261, -0.9962042069665363]
+              translation:
+                ua: 24039.889872923228
+                ub: -1160.5919181351867
+              components: !Any
+                - !ASAGI
+                    file: ASAGI_files/Solution1_7_cubic.nc
+                    parameters:
+                      [strike_slip, dip_slip, rupture_onset, effective_rise_time, acc_time, rake_interp_low_slip]
+                    var: data
+                    interpolation: linear
+                - !ConstantMap
+                  map:
+                    strike_slip: 0.0
+                    dip_slip:    0.0
+                    rupture_onset:    0.0
+                    acc_time:  1e100
+                    effective_rise_time:  2e100
+                    rake_interp_low_slip: 2.823575702608873
+      - !GroupFilter
+        groups: 65
+        components: !Switch
+            [average_rake]: !ConstantMap
+              map:
+                average_rake: -3.0168358923094423
+            [strike_slip, dip_slip, rupture_onset, effective_rise_time, acc_time, rake_interp_low_slip]: !AffineMap
+              matrix:
+                ua: [-0.9853021023507906, 0.17082086261084112, 0.0]
+                ub: [0.05744010045910915, 0.33689830380410196, -0.9397872992082659]
+              translation:
+                ua: 50742.401082874516
+                ub: -885.2279789149406
+              components: !Any
+                - !ASAGI
+                    file: ASAGI_files/Solution2_7_cubic.nc
+                    parameters:
+                      [strike_slip, dip_slip, rupture_onset, effective_rise_time, acc_time, rake_interp_low_slip]
+                    var: data
+                    interpolation: linear
+                - !ConstantMap
+                  map:
+                    strike_slip: 0.0
+                    dip_slip:    0.0
+                    rupture_onset:    0.0
+                    acc_time:  1e100
+                    effective_rise_time:  2e100
+                    rake_interp_low_slip: -3.0168358923094423
+
+      - !ConstantMap
+              map:
+                strike_slip: 0.0
+                dip_slip:    0.0
+                rupture_onset:    0.0
+                acc_time:  1e100
+                effective_rise_time:  2e100
+                average_rake: -3.0168358923094423
+                rake_interp_low_slip: -3.0168358923094423
+    components: !LuaMap
+      returns: [strike_slip, dip_slip, rupture_onset, tau_S, tau_R, rupture_rise_time, rake_interp_low_slip]
+      function: |
+        function f (x)
+          -- Note the minus on strike_slip to acknowledge the different
+          -- convention of SeisSol (T_s>0 means right-lateral)
+          -- same for the math.pi factor on rake
+          return {
+          strike_slip = -x["strike_slip"],
+          dip_slip = x["dip_slip"],
+          rupture_onset = x["rupture_onset"],
+          tau_S = x["acc_time"]/1.27,
+          tau_R = x["effective_rise_time"] - 2.*x["acc_time"]/1.27,
+          rupture_rise_time = x["effective_rise_time"],
+          rake_interp_low_slip = math.pi - x["rake_interp_low_slip"]
+          -- rake_interp_low_slip = math.pi - x.average_rake
+          }
+        end
