@@ -1,7 +1,6 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pylab as plt
-import matplotlib
 
 
 def computeMw(label, time, moment_rate):
@@ -19,15 +18,20 @@ def read_usgs_moment_rate(fname):
     return mr_ref
 
 
+ps = 12
+plt.rcParams.update({
+    "font.size": ps,
+    "font.family": "sans-serif",
+    "axes.labelsize": ps,
+    "xtick.labelsize": ps,
+    "ytick.labelsize": ps,
+    "legend.fontsize": ps,
+    "lines.linewidth": 0.5,
+})
+
 fig = plt.figure(figsize=(7.5, 7.5 * 5.0 / 16), dpi=80)
 ax = fig.add_subplot(111)
 
-ps = 12
-matplotlib.rcParams.update({"font.size": ps})
-plt.rcParams["font.family"] = "sans"
-matplotlib.rc("xtick", labelsize=ps)
-matplotlib.rc("ytick", labelsize=ps)
-matplotlib.rcParams["lines.linewidth"] = 0.5
 
 def add_seissol_data(ax, label, fn):
     df = pd.read_csv(fn)
