@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-file_param=$1
+file_param=mu_s_d_c_T_s_T_d.xdmf
 output_prefix=$2
 zoom=2.0
 scalar_bar="0.91 0.35 160"
