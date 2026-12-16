@@ -49,11 +49,11 @@ if not supershear_model:
     add_seissol_data(
         ax,
         "geodetic informed DR model",
-        "../../results/geodetic_seissol_outputs/dyn_0035_coh0.25_1.0_B0.9_C0.05_R0.9-energy.csv"
+        "../../zenodo_repository/results/geodetic_seissol_outputs/dyn_0035_coh0.25_1.0_B0.9_C0.05_R0.9-energy.csv"
     )
 
 
-fn = "../../results/ref_two_fault_seissol_outputs/dyn_0047_coh0.25_1.0_B0.9_C0.2_R0.9-energy.csv"
+fn = "../../zenodo_repository/results/ref_two_fault_seissol_outputs/dyn_0047_coh0.25_1.0_B0.9_C0.2_R0.9-energy.csv"
 add_seissol_data(ax, "kinematic informed DR model", fn)
 
 usgs_mr = read_usgs_moment_rate("../../data/usgs_ff_model_moment_rate.mr")
@@ -67,7 +67,7 @@ ax.plot(
     linestyle = '--'
 )
 
-mr = np.loadtxt("../../results/ref_two_fault_inversion/STF_2faults_t.txt", skiprows=2)
+mr = np.loadtxt("../../inversion_results/ref_two_fault_inversion/STF_2faults_t.txt", skiprows=2)
 
 Mw = computeMw("ff", mr[:, 0], mr[:, 1])
 ax.plot(
