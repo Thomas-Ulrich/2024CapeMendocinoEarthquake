@@ -42,14 +42,12 @@ repeating_cat = pd.read_csv("./repeating_earthquakes.csv")
 background = pd.read_csv("./background_seismicity.csv")
 mainshock = pd.read_csv("./mainshock.csv")
 
-static_inv = pd.read_csv("../../inversion_results/geodetic_inversion/static_inv_gnss_syn.csv")
 gnss = pd.read_csv("./gnss_data.csv")
-# static_inv_gnss_syn = pd.read_csv('./static_inv_gnss_syn.csv')
-static_inv_gnss_syn = pd.read_csv("gnss_data_preferred_DR.csv")
+static_inv_gnss_syn = pd.read_csv("gnss_dynamic_rupture_pyprop8.csv")
+
 fault_cords = pd.read_csv("./fault_cords.csv")
 
 kinematic_inv = pd.read_csv("./kinematic_inv.csv")
-kinematic_inv_gnss_syn = pd.read_csv("./gnss_data_preferred_DR.csv")
 
 # Read the file
 kinematic_inv_gnss_syn = pd.read_csv("../../inversion_results/ref_two_fault_inversion/kinematic_gnss_syn.csv")
