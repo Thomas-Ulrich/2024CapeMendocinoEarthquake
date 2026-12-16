@@ -1,6 +1,6 @@
 import pyvista as pv
 
-fn = "../../results/ref_two_fault_seissol_outputs/dyn_0047_coh0.25_1.0_B0.9_C0.2_R0.9last-fault.xdmf"
+fn = "../../zenodo_repository/results/ref_two_fault_seissol_outputs/dyn_0047_coh0.25_1.0_B0.9_C0.2_R0.9last-fault.xdmf"
 mesh = pv.read(fn)
 
 # Extract ONLY boundary edges (edges used by exactly one cell)

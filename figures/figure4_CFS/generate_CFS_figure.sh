@@ -15,7 +15,7 @@ fi
 #python compute_max_dyn_dCFS.py ../../../2024-12-05_Mw7_California_Earthquak_nc75095651_1Solutiont/output_3d_100_101/dyn_0002_coh0.25_1.0_B0.9_C0.1_R0.65_100_101-fault.xdmf
 # extract regions 65 and 66
 #fn=../seissol_outputs/Solucion_strike_98_casc_1km_200m_o5/max_dyn_dCFS.xdmf
-fn=../../results/ref_two_fault_seissol_outputs/max_dyn_dCFS.xdmf
+fn=../../zenodo_repository/results/ref_two_fault_seissol_outputs/max_dyn_dCFS.xdmf
 seissol_output_extractor $fn --regionF "100,101" --add "extra"
 seissol_output_extractor $fn --regionF "100" --add "extra100"
 echo "100 San Andreas"
