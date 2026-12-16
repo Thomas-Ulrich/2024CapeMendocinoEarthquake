@@ -72,13 +72,13 @@ repeating_cat = pd.read_csv('./repeating_earthquakes.csv')
 background = pd.read_csv('./background_seismicity.csv')
 mainshock = pd.read_csv('./mainshock.csv')
 
-static_inv = pd.read_csv('./static_inv.csv')
+static_inv = pd.read_csv('../../inversion_results/geodetic_inversion/static_inv.csv')
 gnss = pd.read_csv('./gnss_data.csv')
-static_inv_gnss_syn = pd.read_csv('./static_inv_gnss_syn.csv')
+static_inv_gnss_syn = pd.read_csv('../../inversion_results/geodetic_inversion/static_inv_gnss_syn.csv')
 fault_cords = pd.read_csv('./fault_cords.csv')
 
 repo_root = Path(__file__).resolve().parents[2]
-solution_path = repo_root / "results/ref_two_fault_inversion/Solution.param"
+solution_path = repo_root / "inversion_results/ref_two_fault_inversion/Solution.param"
 
 planes = read_solution_planes(solution_path)
 p1, p2 = planes[1], planes[2]
@@ -86,27 +86,15 @@ p1, p2 = planes[1], planes[2]
 kinematic_inv = pd.read_csv('./kinematic_inv.csv')
 
 # Read the file
-kinematic_inv_gnss_syn = pd.read_csv(
-    repo_root / "results/ref_two_fault_inversion/static_synthetics.txt",
-    skiprows=1,
-    sep=r"\s+",
-    header=None,
-    engine="python",
-)
-kinematic_inv_gnss_syn = kinematic_inv_gnss_syn.drop(columns=[0])#.copy()
-# Assign column names
-kinematic_inv_gnss_syn.columns = ["id", "lat", "lon", "Up", "N", "E"]
+kinematic_inv_gnss_syn = pd.read_csv(repo_root / "inversion_results/ref_two_fault_inversion/kinematic_gnss_syn.csv")
 kinematic_inv_gnss_syn["E"] *= 0.01
 kinematic_inv_gnss_syn["N"] *= 0.01
 kinematic_inv_gnss_syn["Up"] *= 0.01
 
-
-
 cpt = Cpt('./slip.cpt')
 
-
 stf = pd.read_csv(
-    repo_root / "results/ref_two_fault_inversion/STF_2faults_t.txt",
+    repo_root / "inversion_results/ref_two_fault_inversion/STF_2faults_t.txt",
     skiprows=2,
     sep=r"\s+",
     names=["time", "Moment_Rate"],
