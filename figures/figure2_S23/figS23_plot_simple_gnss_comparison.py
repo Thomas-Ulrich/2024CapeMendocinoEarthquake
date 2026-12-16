@@ -42,7 +42,7 @@ repeating_cat = pd.read_csv("./repeating_earthquakes.csv")
 background = pd.read_csv("./background_seismicity.csv")
 mainshock = pd.read_csv("./mainshock.csv")
 
-static_inv = pd.read_csv("./static_inv.csv")
+static_inv = pd.read_csv("../../inversion_results/geodetic_inversion/static_inv_gnss_syn.csv")
 gnss = pd.read_csv("./gnss_data.csv")
 # static_inv_gnss_syn = pd.read_csv('./static_inv_gnss_syn.csv')
 static_inv_gnss_syn = pd.read_csv("gnss_data_preferred_DR.csv")
@@ -52,16 +52,8 @@ kinematic_inv = pd.read_csv("./kinematic_inv.csv")
 kinematic_inv_gnss_syn = pd.read_csv("./gnss_data_preferred_DR.csv")
 
 # Read the file
-kinematic_inv_gnss_syn = pd.read_csv(
-    "static_synthetics.txt",
-    skiprows=1,
-    sep=r"\s+",
-    header=None,
-    engine="python",
-)
-kinematic_inv_gnss_syn = kinematic_inv_gnss_syn.drop(columns=[0])  # .copy()
-# Assign column names
-kinematic_inv_gnss_syn.columns = ["id", "lat", "lon", "Up", "N", "E"]
+kinematic_inv_gnss_syn = pd.read_csv("../../inversion_results/ref_two_fault_inversion/kinematic_gnss_syn.csv")
+
 kinematic_inv_gnss_syn["E"] *= 0.01
 kinematic_inv_gnss_syn["N"] *= 0.01
 kinematic_inv_gnss_syn["Up"] *= 0.01
@@ -185,7 +177,7 @@ fig.text(
 fig.text(x=-125.25, y=40.9, text="Data", font="10p", offset="2.35c/0.0c")
 
 # fig.plot(x=span_2024["lon"], y=span_2024["lat"], pen = "10p,black@50%")
-plot_pygmt_fault_planes_background(fig, "Solution.param")
+plot_pygmt_fault_planes_background(fig, "../../inversion_results/ref_two_fault_inversion/Solution.param")
 
 
 fig.basemap(map_scale="n0.07/0.81+w10k+f+u")
